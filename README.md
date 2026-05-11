@@ -20,4 +20,4 @@ React | Flask | spaCy | OpenAI API | MySQL | scikit-learn
 Uses keyword alignment + LLM-generated reasoning to explain match scores transparently. Ties into my research on Explainable AI for career systems.
 
 ## Author
-Amirah50 | [www.linkedin.com/in/amirahshahul] | [Portfolio]
+Amirah50 | [www.linkedin.com/in/amirahshahul] | [https://amirah50.github.io/portofolio/]
