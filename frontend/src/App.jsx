@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import UploadForm from './components/UploadForm';
-import Results from './components/results';
+import Results from './components/Results';
 import { matchResume } from './services/api';
 
 function App() {
@@ -16,7 +16,10 @@ function App() {
       const data = await matchResume(resumeFile, jobDescription);
       setResult(data);
     } catch (err) {
-      setError('Failed to analyze resume. Please make sure the backend is running on http://localhost:5000');
+      setError(
+        err.message ||
+          'Failed to analyze resume. Please make sure the backend is running.'
+      );
       console.error(err);
     } finally {
       setLoading(false);
@@ -29,18 +32,35 @@ function App() {
   };
 
   return (
-    <div className="min-h-screen py-12 px-4">
-      <div className="container mx-auto">
+    <div className="min-h-screen bg-gradient-to-br from-indigo-500 to-purple-600 p-8">
+      <div className="max-w-5xl mx-auto">
+        <div className="text-center mb-10">
+          <h1 className="text-5xl font-bold text-white mb-4">
+            AI Resume Analyzer
+          </h1>
+
+          <p className="text-white text-xl opacity-90">
+            Upload your resume and paste a job description
+            to get AI-powered insights
+          </p>
+        </div>
+
         {error && (
-          <div className="max-w-4xl mx-auto mb-6 p-4 bg-red-100 border border-red-400 text-red-700 rounded-xl">
+          <div className="bg-red-500 text-white p-4 rounded-xl mb-6 shadow-lg">
             <strong>Error:</strong> {error}
           </div>
         )}
 
         {!result ? (
-          <UploadForm onAnalyze={handleAnalyze} loading={loading} />
+          <UploadForm
+            onAnalyze={handleAnalyze}
+            loading={loading}
+          />
         ) : (
-          <Results data={result} onReset={handleReset} />
+          <Results
+            data={result}
+            onReset={handleReset}
+          />
         )}
       </div>
     </div>
